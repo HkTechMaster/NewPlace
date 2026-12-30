@@ -9,7 +9,7 @@ const nav = [
 
 const SUPPORT_EMAIL = 'hiteshkhutela@gmail.com';
 // Add your photo to frontend/public/founder.jpg, then set this to '/founder.jpg'.
-const FOUNDER_PHOTO = '';
+const FOUNDER_PHOTO = '/founder.jpg';
 
 const solutions = [
   {
