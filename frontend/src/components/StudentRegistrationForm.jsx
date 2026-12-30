@@ -108,7 +108,7 @@ export default function StudentRegistrationForm({ googleUser, onSuccess, onBack 
   };
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-placepro-registration>
       <div className={styles.bg} aria-hidden="true" />
       <div className={styles.wrapper}>
         <div className={styles.header}>
@@ -124,7 +124,7 @@ export default function StudentRegistrationForm({ googleUser, onSuccess, onBack 
 
         <div className={styles.card}>
           <div className={styles.cardHeader}>
-            <h1 className={styles.title}>Create Student Account</h1>
+            <h1 className={styles.title}>Create your account</h1>
             <p className={styles.sub}>Complete your profile. Your coordinator will review and approve.</p>
           </div>
 
@@ -139,10 +139,10 @@ export default function StudentRegistrationForm({ googleUser, onSuccess, onBack 
           <form onSubmit={handleSubmit} className={styles.form}>
             {/* Photo */}
             <div className={styles.photoSection}>
-              <div className={styles.photoWrap} onClick={() => fileRef.current?.click()}>
+              <button type="button" aria-label="Upload profile photo" className={styles.photoWrap} onClick={() => fileRef.current?.click()}>
                 {photoPreview ? <img src={photoPreview} alt="" className={styles.photoImg}/> : <div className={styles.photoPlaceholder}><span>📷</span><span>Upload</span></div>}
                 <div className={styles.photoOverlay}>Change</div>
-              </div>
+              </button>
               <input ref={fileRef} type="file" accept="image/*" onChange={handlePhoto} style={{display:'none'}}/>
               <div className={styles.photoHint}><strong>Profile Photo</strong><span>JPG or PNG · Max 2MB</span></div>
             </div>
@@ -162,14 +162,14 @@ export default function StudentRegistrationForm({ googleUser, onSuccess, onBack 
                   <label className={styles.label}>Create Password * <span className={styles.hint}>(min 6 characters)</span></label>
                   <div className={styles.passWrap}>
                     <input className={styles.input} name="password" type={showPass?'text':'password'} value={form.password} onChange={handleChange} placeholder="Create a password" required/>
-                    <button type="button" className={styles.eyeBtn} onClick={() => setShowPass(p=>!p)}>{showPass?'🙈':'👁'}</button>
+                    <button type="button" className={styles.eyeBtn} aria-label={showPass ? "Hide password" : "Show password"} onClick={() => setShowPass(p=>!p)}>{showPass ? 'Hide' : 'Show'}</button>
                   </div>
                 </div>
                 <div className={styles.field}>
                   <label className={styles.label}>Confirm Password *</label>
                   <div className={styles.passWrap}>
                     <input className={styles.input} name="confirmPassword" type={showConfirm?'text':'password'} value={form.confirmPassword} onChange={handleChange} placeholder="Repeat your password" required/>
-                    <button type="button" className={styles.eyeBtn} onClick={() => setShowConfirm(p=>!p)}>{showConfirm?'🙈':'👁'}</button>
+                    <button type="button" className={styles.eyeBtn} aria-label={showConfirm ? "Hide password confirmation" : "Show password confirmation"} onClick={() => setShowConfirm(p=>!p)}>{showConfirm ? 'Hide' : 'Show'}</button>
                   </div>
                   {form.confirmPassword && form.password !== form.confirmPassword && <span className={styles.errorHint}>Passwords don't match</span>}
                   {form.confirmPassword && form.password === form.confirmPassword && <span className={styles.successHint}>✓ Passwords match</span>}
@@ -181,17 +181,17 @@ export default function StudentRegistrationForm({ googleUser, onSuccess, onBack 
             <div className={styles.section}>
               <div className={styles.sectionTitle}><span className={styles.dot} style={{background:'var(--gold)'}}/> Academic Information</div>
               <div className={styles.field}>
-                <label className={styles.label}>Skill Faculty *</label>
+                <label className={styles.label}>Faculty *</label>
                 {loadingFaculties ? <div className={styles.inputLoading}>Loading...</div> :
                   <select className={styles.input} name="skillFacultyId" value={form.skillFacultyId} onChange={handleChange} required>
-                    <option value="">— Select Skill Faculty —</option>
+                    <option value="">— Select Faculty —</option>
                     {faculties.map(f => <option key={f._id} value={f._id}>{f.code} — {f.name}</option>)}
                   </select>
                 }
               </div>
               <div className={styles.field}>
                 <label className={styles.label}>Department</label>
-                {!form.skillFacultyId ? <div className={styles.inputDisabled}>Select Skill Faculty first</div> :
+                {!form.skillFacultyId ? <div className={styles.inputDisabled}>Select Faculty first</div> :
                  loadingDepts ? <div className={styles.inputLoading}>Loading departments...</div> :
                  departments.length === 0 ? <div className={styles.inputDisabled}>No departments in this faculty</div> :
                   <select className={styles.input} onChange={handleDeptChange} value={form.departmentCode || form.departmentName || ''}>
@@ -202,7 +202,7 @@ export default function StudentRegistrationForm({ googleUser, onSuccess, onBack 
               </div>
               <div className={styles.field}>
                 <label className={styles.label}>Course *</label>
-                {!form.skillFacultyId ? <div className={styles.inputDisabled}>Select Skill Faculty first</div> :
+                {!form.skillFacultyId ? <div className={styles.inputDisabled}>Select Faculty first</div> :
                  loadingCourses ? <div className={styles.inputLoading}>Loading courses...</div> :
                  courses.length === 0 ? <div className={styles.inputDisabled}>No courses in this faculty</div> :
                   <select className={styles.input} name="courseId" value={form.courseId} onChange={handleChange} required>

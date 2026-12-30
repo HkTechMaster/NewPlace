@@ -9,6 +9,8 @@ import ChairpersonDashboard from './pages/ChairpersonDashboard';
 import CoordinatorDashboard from './pages/CoordinatorDashboard';
 import StudentDashboard from './pages/StudentDashboard';
 import StudentLogin from './pages/StudentLogin';
+import LandingPage from './pages/LandingPage';
+import AuthLayout from './pages/AuthLayout';
 import PlacementDashboard from './pages/PlacementDashboard';
 
 export default function App() {
@@ -16,19 +18,23 @@ export default function App() {
     <AuthProvider>
       <Routes>
 
-        {/* ── PUBLIC: Student login (Instagram-style) ── */}
-        <Route path="/" element={
-          <PublicRoute studentPublic><StudentLogin /></PublicRoute>
+        {/* ── PUBLIC: Landing page and student authentication ── */}
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/student-login" element={
+          <PublicRoute studentPublic><AuthLayout mode="student"><StudentLogin key="login" /></AuthLayout></PublicRoute>
+        } />
+        <Route path="/register" element={
+          <PublicRoute studentPublic><AuthLayout mode="register"><StudentLogin key="register" initialScreen="register" /></AuthLayout></PublicRoute>
         } />
 
         {/* ── STAFF: Google login (internal) ── */}
         <Route path="/admin" element={
-          <PublicRoute staffOnly><Login /></PublicRoute>
+          <PublicRoute staffOnly><AuthLayout mode="staff"><Login /></AuthLayout></PublicRoute>
         } />
 
         {/* Legacy redirects */}
         <Route path="/login" element={<Navigate to="/admin" replace />} />
-        <Route path="/student-login" element={<Navigate to="/" replace />} />
+        {/* Student login is served directly above. */}
 
         {/* ── STAFF DASHBOARDS ── */}
         <Route path="/admin/dashboard" element={
@@ -53,7 +59,7 @@ export default function App() {
           <ProtectedRoute requiredRole="placement_officer"><PlacementDashboard /></ProtectedRoute>
         } />
 
-        {/* 404 → student login */}
+        {/* 404 → landing page */}
         <Route path="*" element={<Navigate to="/" replace />} />
 
       </Routes>

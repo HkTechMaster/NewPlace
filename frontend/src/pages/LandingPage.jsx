@@ -4,7 +4,27 @@ import styles from './LandingPage.module.css';
 
 const nav = [
   ['Home', 'home'], ['Features', 'features'],
-  ['How it works', 'how-it-works'], ['About', 'about']
+  ['How it works', 'how-it-works'], ['Solutions', 'solutions'], ['About', 'about'], ['Help & FAQ', 'help']
+];
+
+const SUPPORT_EMAIL = 'hiteshkhutela@gmail.com';
+// Add your photo to frontend/public/founder.jpg, then set this to '/founder.jpg'.
+const FOUNDER_PHOTO = '';
+
+const solutions = [
+  { icon: 'profile', color: 'blue', title: 'For students', text: 'Take ownership of your career journey.', points: ['Build your profile and CV', 'Discover eligible drives', 'Track applications and outcomes'], action: 'Explore student portal', to: '/student-login' },
+  { icon: 'briefcase', color: 'teal', title: 'For placement teams', text: 'Manage recruitment workflows in one workspace.', points: ['Publish opportunities and drives', 'Review applicants and round results', 'Coordinate updates with students'], action: 'Staff portal', to: '/admin' },
+  { icon: 'shield', color: 'purple', title: 'For institutions', text: 'Connect departments with a structured placement workflow.', points: ['Role-based access for university staff', 'Student verification and oversight', 'Institution-specific setup and data'], action: 'Discuss implementation', email: true }
+];
+
+const faqs = [
+  ['Who is PlacePro designed for?', 'PlacePro is designed for universities and colleges, their students, placement officers, coordinators and administrative teams. Each institution can configure its departments, courses and placement processes for its deployment.'],
+  ['How do I register as a student?', 'Choose Register, complete your personal and academic details, and submit the form. Your placement coordinator reviews your registration before you can sign in.'],
+  ['When can I start applying for drives?', 'After your student account is approved, sign in, complete the required profile and CV information, and check the eligibility criteria for the available placement drives.'],
+  ['How do staff members access PlacePro?', 'Use Login as staff and sign in with an authorized institutional Google account. Staff access is assigned by the administrator for your institution.'],
+  ['I forgot my password. What should I do?', 'On the student login screen, select Forgot password and follow the email or roll-number verification steps to reset your password.'],
+  ['Can my college or university implement PlacePro?', 'Yes, PlacePro is intended to be adaptable to different institutions. Deployment, institutional configuration and data setup should be planned with your placement team. Contact the developer to discuss implementation.'],
+  ['Where can I report an issue or suggest a feature?', 'Email the developer using the support link below. Include a brief description of the issue and any relevant error message, but never include passwords or confidential student information.']
 ];
 
 const features = [
@@ -30,7 +50,7 @@ function Glyph({ name, className = '' }) {
 function Brand() {
   return <a className={styles.brand} href="#home" aria-label="PlacePro home">
     <span className={styles.brandMark} aria-hidden="true"><i/><i/><i/></span>
-    <span>Place<span className={styles.brandAccent}>Pro</span><small>SVSU PLACEMENT PORTAL</small></span>
+    <span>Place<span className={styles.brandAccent}>Pro</span></span>
   </a>;
 }
 
@@ -83,8 +103,9 @@ export default function LandingPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'PlacePro | SVSU Placement Portal';
+    document.title = 'PlacePro | Campus Placement Management';
     if (!window.location.hash) window.scrollTo({ top: 0, behavior: 'auto' });
+    else requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView());
     const sections = nav.map(([, id]) => document.getElementById(id)).filter(Boolean);
     if (!('IntersectionObserver' in window)) return () => { document.title = previousTitle; };
     const observer = new IntersectionObserver(entries => {
@@ -127,8 +148,8 @@ export default function LandingPage() {
               {nav.map(([label, id]) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined} className={active === id ? styles.activeNav : ''} onClick={() => { setActive(id); setMenuOpen(false); }}>{label}</a>)}
             </nav>
             <div className={styles.headerActions}>
-              <Link className={styles.headerLogin} to="/student-login" onClick={() => setMenuOpen(false)}>Log in</Link>
-              <Link className={`${styles.button} ${styles.primary} ${styles.navRegister}`} to="/register" onClick={() => setMenuOpen(false)}>Register <span aria-hidden="true">↗</span></Link>
+              <Link className={styles.headerLogin} to="/student-login" onClick={() => setMenuOpen(false)}>Login</Link>
+              <Link className={`${styles.button} ${styles.primary} ${styles.navRegister}`} to="/register" onClick={() => setMenuOpen(false)}>Register <span aria-hidden="true">→</span></Link>
             </div>
           </div>
         </div>
@@ -137,11 +158,11 @@ export default function LandingPage() {
         <section className={styles.hero} id="home">
           <div className={`${styles.container} ${styles.heroGrid}`}>
             <div className={styles.heroCopy}>
-              <div className={styles.university}><span className={styles.universityDot}/> Shri Vishwakarma Skill University</div>
-              <h1>From campus<br className={styles.desktopBreak}/> to <span>career.</span><br/>All in one place.</h1>
-              <p>Discover opportunities, build your professional profile and navigate campus placements with confidence. PlacePro brings students and university placement teams together.</p>
+              <div className={styles.university}><span className={styles.universityDot}/> Placement management for higher education</div>
+              <h1>Campus placements,<br/><span>made simpler.</span></h1>
+              <p>Bring students, placement teams and university staff together in one platform. Manage profiles, recruitment drives and every step from application to offer.</p>
               <div className={styles.heroActions}>
-                <Link className={`${styles.button} ${styles.primary}`} to="/register">Create student account <span aria-hidden="true">↗</span></Link>
+                <Link className={`${styles.button} ${styles.primary}`} to="/register">Get started <span aria-hidden="true">→</span></Link>
                 <Link className={`${styles.button} ${styles.secondary}`} to="/student-login">Student login <span aria-hidden="true">→</span></Link>
               </div>
               <Link className={styles.staffLink} to="/admin"><Glyph name="shield"/> Login as staff <span aria-hidden="true">→</span></Link>
@@ -177,6 +198,22 @@ export default function LandingPage() {
           </div>
         </section>
 
+        <section className={`${styles.section} ${styles.solutionsSection}`} id="solutions">
+          <div className={styles.container}>
+            <div className={styles.solutionsHeading} data-placepro-reveal>
+              <span className={styles.eyebrow}>Solutions</span><h2>One platform. Built for every placement role.</h2><p>Give each participant the tools they need, without losing sight of the bigger picture.</p>
+            </div>
+            <div className={styles.solutionGrid}>
+              {solutions.map(({icon, color, title, text, points, action, to, email}) => <article className={styles.solutionCard} key={title} data-placepro-reveal>
+                <span className={`${styles.featureIcon} ${styles[color]}`}><Glyph name={icon}/></span>
+                <h3>{title}</h3><p>{text}</p>
+                <ul>{points.map(point => <li key={point}><span aria-hidden="true">✓</span>{point}</li>)}</ul>
+                {email ? <a href={`mailto:${SUPPORT_EMAIL}?subject=PlacePro%20implementation`}>{action} <span aria-hidden="true">→</span></a> : <Link to={to}>{action} <span aria-hidden="true">→</span></Link>}
+              </article>)}
+            </div>
+          </div>
+        </section>
+
         <section className={`${styles.section} ${styles.aboutSection}`} id="about">
           <div className={`${styles.container} ${styles.aboutGrid}`}>
             <div className={styles.aboutArt} data-placepro-reveal>
@@ -187,22 +224,42 @@ export default function LandingPage() {
               <div className={`${styles.aboutNode} ${styles.node3}`}><Glyph name="shield"/><span>Coordinators<br/>&amp; university staff</span></div>
             </div>
             <div className={styles.aboutCopy} data-placepro-reveal>
-              <span className={styles.eyebrow}>About PlacePro</span><h2>Built for our university. Designed for your future.</h2><p>PlacePro is the campus placement management portal for Shri Vishwakarma Skill University. It brings the student placement process, university verification and placement coordination into a common digital workspace.</p>
-              <ul className={styles.aboutChecks}><li><span>✓</span> A central access point for students and staff</li><li><span>✓</span> Clear verification and application workflows</li><li><span>✓</span> Separate role-based access to existing dashboards</li></ul>
+              <span className={styles.eyebrow}>About PlacePro</span><h2>A better placement experience for every institution.</h2><p>PlacePro is an adaptable campus placement management system designed for universities and colleges. It connects student onboarding, verification, recruitment and placement coordination in one digital workspace.</p>
+              <ul className={styles.aboutChecks}><li><span>✓</span> Designed for colleges and universities of different sizes</li><li><span>✓</span> Clear verification and application workflows</li><li><span>✓</span> Separate role-based access to existing dashboards</li></ul>
             </div>
+          </div>
+        </section>
+
+        <section className={styles.creatorSection} aria-labelledby="creator-heading">
+          <div className={`${styles.container} ${styles.creator}`} data-placepro-reveal>
+            <div className={styles.creatorPhoto}>
+              {FOUNDER_PHOTO ? <img src={FOUNDER_PHOTO} alt="Hitesh Khutela" onError={e => { e.currentTarget.style.display = 'none'; }}/> : null}
+              <span aria-hidden="true">HK</span>
+            </div>
+            <div className={styles.creatorCopy}><span className={styles.eyebrow}>Behind PlacePro</span><h2 id="creator-heading">Meet Hitesh Khutela.</h2><strong>Creator &amp; Developer</strong><p>I built PlacePro to simplify the campus placement process and make it easier for students and institutions to stay connected throughout recruitment.</p><a href={`mailto:${SUPPORT_EMAIL}`}>Get in touch <span aria-hidden="true">→</span></a></div>
+          </div>
+        </section>
+
+        <section className={`${styles.section} ${styles.helpSection}`} id="help">
+          <div className={`${styles.container} ${styles.helpGrid}`}>
+            <div className={styles.helpIntro} data-placepro-reveal>
+              <span className={styles.eyebrow}>Help &amp; FAQ</span><h2>How can we help?</h2><p>Find answers about student access, placements and implementing PlacePro at your institution.</p>
+              <div className={styles.contactCard}><span className={`${styles.featureIcon} ${styles.blue}`}><Glyph name="bell"/></span><h3>Still have a question?</h3><p>For technical support, feedback or institutional enquiries, contact the developer.</p><a href={`mailto:${SUPPORT_EMAIL}?subject=PlacePro%20support`}>{SUPPORT_EMAIL} <span aria-hidden="true">↗</span></a></div>
+            </div>
+            <div className={styles.faqList} data-placepro-reveal>{faqs.map(([question, answer]) => <details className={styles.faqItem} key={question}><summary>{question}<span aria-hidden="true" className={styles.faqToggle}/></summary><p>{answer}</p></details>)}</div>
           </div>
         </section>
 
         <section className={styles.ctaSection}>
           <div className={`${styles.container} ${styles.cta}`}>
             <div><h2>Ready for your next opportunity?</h2><p>Start your placement journey with PlacePro today.</p></div>
-            <div className={styles.ctaActions}><Link className={`${styles.button} ${styles.ctaPrimary}`} to="/register">Register as student <span aria-hidden="true">↗</span></Link><Link className={styles.ctaLogin} to="/student-login">Already registered? Log in →</Link></div>
+            <div className={styles.ctaActions}><Link className={`${styles.button} ${styles.ctaPrimary}`} to="/register">Create account <span aria-hidden="true">→</span></Link><Link className={styles.ctaLogin} to="/student-login">Already registered? Log in →</Link></div>
           </div>
         </section>
       </main>
       <footer className={styles.footer}>
-        <div className={`${styles.container} ${styles.footerTop}`}><div><Brand/><p>Connecting SVSU students with their next step.</p></div><nav aria-label="Footer navigation">{nav.slice(1).map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav><div className={styles.footerStaff}><Link to="/admin">Staff login →</Link><Link to="/student-login">Student login →</Link></div></div>
-        <div className={`${styles.container} ${styles.footerBottom}`}><span>© {new Date().getFullYear()} PlacePro · SVSU</span><a href="#home">Back to top ↑</a></div>
+        <div className={`${styles.container} ${styles.footerTop}`}><div><Brand/><p>Connecting education with opportunity.</p></div><nav aria-label="Footer navigation">{nav.slice(1).map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav><div className={styles.footerStaff}><Link to="/admin">Staff login →</Link><Link to="/student-login">Student login →</Link><a href={`mailto:${SUPPORT_EMAIL}`}>Contact support ↗</a></div></div>
+        <div className={`${styles.container} ${styles.footerBottom}`}><span>© {new Date().getFullYear()} PlacePro. All rights reserved.</span><a href="#home">Back to top ↑</a></div>
       </footer>
     </div>
   );

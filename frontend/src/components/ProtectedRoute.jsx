@@ -30,8 +30,8 @@ export function ProtectedRoute({ children, requiredRole }) {
   const { user, loading } = useAuth();
   if (loading) return <LoadingScreen />;
   if (!user) {
-    // Students go to /, staff go to /admin
-    return <Navigate to={requiredRole === 'student' ? '/' : '/admin'} replace />;
+    // Students go to /student-login, staff go to /admin
+    return <Navigate to={requiredRole === 'student' ? '/student-login' : '/admin'} replace />;
   }
   if (requiredRole && user.role !== requiredRole) {
     return <Navigate to={roleRedirect(user.role)} replace />;
@@ -41,7 +41,7 @@ export function ProtectedRoute({ children, requiredRole }) {
 
 // ── PublicRoute — only for logged-OUT users ──────────────────────
 // staffOnly    → /admin page: if student is logged in, send to student dashboard
-// studentPublic → / page: if staff is logged in, send to their dashboard
+// studentPublic → student auth pages: if staff is logged in, send to their dashboard
 export function PublicRoute({ children, staffOnly, studentPublic }) {
   const { user, loading } = useAuth();
   if (loading) return <LoadingScreen />;
@@ -54,7 +54,7 @@ export function PublicRoute({ children, staffOnly, studentPublic }) {
       return <Navigate to={roleRedirect(user.role)} replace />;
     }
     if (studentPublic) {
-      // / page — logged-in staff shouldn't be here
+      // Student auth pages — logged-in staff shouldn't be here
       if (user.role !== 'student') return <Navigate to={roleRedirect(user.role)} replace />;
       // Student already logged in → go to dashboard
       return <Navigate to="/student/dashboard" replace />;

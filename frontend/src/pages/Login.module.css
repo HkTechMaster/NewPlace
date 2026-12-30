@@ -231,3 +231,20 @@
 .studentLink { font-size:0.78rem; color:var(--text-muted); text-align:center; margin-top:14px; }
 .studentLink a { color:var(--accent); text-decoration:none; font-weight:600; }
 .studentLink a:hover { text-decoration:underline; }
+
+/* PLACEPRO_V2_STYLE_START */
+.page{min-height:0;background:transparent;padding:0;overflow:visible;color:var(--text-primary)}
+.grid,.blob1,.blob2,.brand{display:none}
+.container{max-width:445px;padding:14px 13px 8px;gap:15px;animation:none}
+.card{padding:0;border:0;border-radius:0;box-shadow:none;background:white}
+.cardHeader{text-align:left;margin-bottom:24px}
+.title{font-family:var(--font-body);font-size:31px;font-weight:700;letter-spacing:-.035em;line-height:1.15;margin:0 0 10px;color:var(--text-primary)}
+.subtitle{font-size:14px;color:var(--text-muted);line-height:1.6}
+.divider{margin:23px 0;gap:13px}.divider span{font-size:12px;letter-spacing:0;text-transform:none;color:var(--text-muted)}
+.divider::before,.divider::after{background:#e3e9f3}
+.googleWrapper{margin:0 0 24px;min-height:44px;align-items:center}
+.notice{padding:16px;border-radius:9px;background:#edf2ff;border-color:#dae4fb;color:#3e5283;font-size:13px;gap:9px;line-height:1.6}.notice svg{margin-top:3px}
+.loadingBtn{min-height:46px;color:var(--text-secondary)}
+.footer{font-size:12px;color:var(--text-muted);margin-top:3px}
+@media(max-width:480px){.container{padding:8px 7px}.title{font-size:27px}}
+/* PLACEPRO_V2_STYLE_END */

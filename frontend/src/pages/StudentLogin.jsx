@@ -8,11 +8,16 @@ import StudentRegistrationForm from '../components/StudentRegistrationForm';
 import styles from './StudentLogin.module.css';
 
 // Screens: 'login' | 'register' | 'pending' | 'rejected' | 'forgot' | 'otp'
-export default function StudentLogin() {
+export default function StudentLogin({ initialScreen = 'login' }) {
   const { loginWithToken } = useAuth();
   const navigate = useNavigate();
-  const [screen, setScreen] = useState('login');
+  const [screen, setScreen] = useState(initialScreen);
   const [loading, setLoading] = useState(false);
+
+  const returnToLogin = () => {
+    setScreen('login');
+    if (initialScreen === 'register') navigate('/student-login', { replace: true });
+  };
 
   // Login form
   const [identifier, setIdentifier] = useState('');
@@ -92,14 +97,14 @@ export default function StudentLogin() {
     setLoading(true);
     try {
       const { data } = await axios.post('/student-auth/verify-otp', { identifier: fpIdentifier, otp, newPassword: newPass });
-      if (data.success) { toast.success('Password reset! Please login.'); setScreen('login'); setOtp(''); setNewPass(''); setConfirmNewPass(''); }
+      if (data.success) { toast.success('Password reset! Please login.'); returnToLogin(); setOtp(''); setNewPass(''); setConfirmNewPass(''); }
       else toast.error(data.message);
     } catch (e) { toast.error(e.response?.data?.message || 'Invalid OTP'); }
     finally { setLoading(false); }
   };
 
   // ── REGISTRATION ─────────────────────────────────────────────
-  if (screen === 'register') return <StudentRegistrationForm googleUser={googleUser} onSuccess={() => { setScreen('pending'); setStatusMsg('Registration submitted! Wait for coordinator approval.'); }} onBack={() => setScreen('login')}/>;
+  if (screen === 'register') return <StudentRegistrationForm googleUser={googleUser} onSuccess={() => { setScreen('pending'); setStatusMsg('Registration submitted! Wait for coordinator approval.'); }} onBack={() => returnToLogin()}/>;
 
   // ── PENDING ───────────────────────────────────────────────────
   if (screen === 'pending') return (
@@ -114,7 +119,7 @@ export default function StudentLogin() {
           <div className={styles.step}><span className={styles.stepDot} style={{background:'var(--warning)'}}/> Awaiting coordinator approval</div>
           <div className={styles.step}><span className={styles.stepDot} style={{background:'var(--border)'}}/> Login access granted</div>
         </div>
-        <button className={styles.backLink} onClick={() => setScreen('login')}>← Back to Login</button>
+        <button className={styles.backLink} onClick={() => returnToLogin()}>← Back to Login</button>
       </div>
     </div>
   );
@@ -127,7 +132,7 @@ export default function StudentLogin() {
         <div className={styles.statusIcon} style={{color:'var(--danger)'}}>✗</div>
         <h2 className={styles.statusTitle} style={{color:'var(--danger)'}}>Registration Rejected</h2>
         <p className={styles.statusMsg}>{statusMsg}</p>
-        <button className={styles.backLink} onClick={() => setScreen('login')}>← Back to Login</button>
+        <button className={styles.backLink} onClick={() => returnToLogin()}>← Back to Login</button>
       </div>
     </div>
   );
@@ -143,7 +148,7 @@ export default function StudentLogin() {
           <input className={styles.input} value={fpIdentifier} onChange={e => setFpIdentifier(e.target.value)} placeholder="Email or Roll Number" required/>
           <button type="submit" className={styles.submitBtn} disabled={loading}>{loading ? 'Sending...' : 'Send OTP'}</button>
         </form>
-        <button className={styles.backLink} onClick={() => setScreen('login')}>← Back to Login</button>
+        <button className={styles.backLink} onClick={() => returnToLogin()}>← Back to Login</button>
       </div>
     </div>
   );
@@ -171,16 +176,18 @@ export default function StudentLogin() {
   return (
     <div className={styles.page}>
       <div className={styles.card}>
-        <div className={styles.logo}>PlacePro</div>
-        <p className={styles.logoSub}>Student Portal</p>
+        <h1 className={styles.logo}>Welcome back</h1>
+        <p className={styles.logoSub}>Sign in to your student placement account.</p>
 
         <form onSubmit={handleLogin} className={styles.form}>
           <div className={styles.inputWrap}>
-            <input className={styles.input} value={identifier} onChange={e => setIdentifier(e.target.value)} placeholder="Roll No. or Email" autoComplete="username" required/>
+            <label className={styles.formLabel} htmlFor="student-identifier">Roll number or email</label>
+            <input id="student-identifier" className={styles.input} value={identifier} onChange={e => setIdentifier(e.target.value)} placeholder="Roll No. or Email" autoComplete="username" required/>
           </div>
           <div className={styles.inputWrap}>
-            <input className={styles.input} type={showPass ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" autoComplete="current-password" required/>
-            <button type="button" className={styles.eyeInner} onClick={() => setShowPass(p=>!p)}>{showPass?'🙈':'👁'}</button>
+            <label className={styles.formLabel} htmlFor="student-password">Password</label>
+            <input id="student-password" className={styles.input} type={showPass ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" autoComplete="current-password" required/>
+            <button type="button" className={styles.eyeInner} aria-label={showPass ? "Hide password" : "Show password"} onClick={() => setShowPass(p=>!p)}>{showPass ? "Hide" : "Show"}</button>
           </div>
           <button type="submit" className={styles.submitBtn} disabled={loading}>{loading ? 'Logging in...' : 'Log in'}</button>
         </form>
@@ -197,7 +204,7 @@ export default function StudentLogin() {
               onSuccess={handleGoogleSuccess}
               onError={() => toast.error('Google sign-in failed')}
               useOneTap={false}
-              theme="filled_black"
+              theme="outline"
               size="large"
               width="100%"
               text="continue_with"
@@ -210,7 +217,7 @@ export default function StudentLogin() {
 
         <div className={styles.registerBox}>
           <span>Don't have an account?</span>
-          <button className={styles.createAccountBtn} onClick={() => { setGoogleUser(null); setScreen('register'); }}>
+          <button className={styles.createAccountBtn} onClick={() => { setGoogleUser(null); navigate('/register'); }}>
             Create new account
           </button>
         </div>

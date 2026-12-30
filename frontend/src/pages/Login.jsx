@@ -28,7 +28,7 @@ export default function Login() {
       }
 
       // Unknown email → not a staff member
-      toast.error('Access denied. This email is not registered as staff. Students use the main login page at /');
+      toast.error('Access denied. This email is not registered as staff. Students use the student login page at /student-login');
     } catch (error) {
       toast.error(error.response?.data?.message || 'Login failed. Please try again.');
     } finally {
@@ -82,7 +82,7 @@ export default function Login() {
                 onSuccess={handleGoogleSuccess}
                 onError={() => toast.error('Google sign-in failed. Please try again.')}
                 useOneTap={false}
-                theme="filled_black"
+                theme="outline"
                 size="large"
                 width="100%"
                 text="signin_with"

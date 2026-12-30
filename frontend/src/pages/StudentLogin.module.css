@@ -203,3 +203,30 @@
 .steps { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-bottom: 20px; }
 .step { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: #262626; }
 .stepDot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* PLACEPRO_V2_STYLE_START */
+.page{min-height:0;background:transparent;padding:0;display:flex;justify-content:center;font:inherit;color:var(--text-primary)}
+.card{max-width:445px;width:100%;padding:14px 13px 8px;border:0;border-radius:0;box-shadow:none;background:white;animation:none;align-items:stretch}
+.logo{font-family:var(--font-body);font-size:31px;font-weight:700;letter-spacing:-.035em;line-height:1.15;color:var(--text-primary);margin:0 0 8px;text-align:left}
+.logoSub{font-size:14px;line-height:1.55;color:var(--text-muted);margin:0 0 25px;text-align:left}
+.cardTitle,.statusTitle{font-size:24px;font-weight:700;letter-spacing:-.025em;color:var(--text-primary);text-align:left;margin-bottom:10px}
+.cardSub,.statusMsg{font-size:14px;color:var(--text-muted);line-height:1.6;text-align:left;max-width:none;margin-bottom:22px}
+.form{gap:14px}.inputWrap{display:grid;gap:6px}.formLabel{display:block;color:var(--text-secondary);font-size:13px;font-weight:600;margin-bottom:1px}
+.input{font:inherit;font-size:14px;color:var(--text-primary);border:1px solid #d8e1ef;border-radius:8px;background:#fff;padding:13px 14px;min-height:47px;box-shadow:0 1px 2px #19367406}
+.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);outline:none}.input::placeholder{color:#8090a7}
+.inputWrap:has(.eyeInner) .input{padding-right:63px}
+.eyeInner{top:auto;bottom:13px;transform:none;right:12px;color:var(--accent);font-weight:600;font-size:12px;opacity:1;line-height:20px}
+.otpInput{text-align:center;font-size:18px;letter-spacing:.15em;font-weight:650}
+.submitBtn{min-height:48px;margin-top:4px;border-radius:8px;background:var(--accent);font:inherit;font-size:15px;font-weight:600;box-shadow:0 6px 14px #3458d726}
+.submitBtn:hover:not(:disabled){background:var(--accent-hover);transform:translateY(-1px)}
+.forgotLink,.backLink{color:var(--accent);font-size:13px;font-weight:600;text-align:right;margin-top:12px;align-self:flex-end}
+.divider{color:#73829b;font-size:12px;letter-spacing:0;font-weight:500;margin:20px 0}
+.divider::before,.divider::after{background:#e2e8f2}
+.divider:has(span:empty){display:none}
+.googleWrap{min-height:44px;align-items:center;justify-content:center}
+.googleLoading{color:var(--text-muted)}
+.registerBox{padding:15px 0 0;border:0;border-top:1px solid #e4e9f3;border-radius:0;margin-top:24px;font-size:14px;color:var(--text-muted);gap:6px}
+.createAccountBtn{color:var(--accent);font-weight:650;font-size:14px}
+.adminLink a{color:var(--accent)}.statusIcon{align-self:flex-start;margin:8px 0 13px}.steps{background:#f6f8ff;border:1px solid #e4e9f3;padding:15px;border-radius:9px}.step{font-size:14px;color:var(--text-secondary)}
+@media(max-width:480px){.card{padding:8px 7px}.logo{font-size:27px}.logoSub{margin-bottom:19px}}
+/* PLACEPRO_V2_STYLE_END */

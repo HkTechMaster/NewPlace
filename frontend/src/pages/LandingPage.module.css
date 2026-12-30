@@ -214,3 +214,79 @@
   .reveal{opacity:1;translate:none}
 }
 @media(prefers-reduced-motion:no-preference){html:has(.landing){scroll-behavior:smooth}}
+
+/* Refined product typography and expanded public sections */
+.landing{--pp-ink:#14233e;--pp-muted:#52617a;--pp-blue:#3458d7;--pp-deep:#2446c0;--pp-line:#e3e9f3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:400;letter-spacing:normal}
+.landing h1,.landing h2,.landing h3{font-weight:700;letter-spacing:-.032em;line-height:1.14}
+.container{width:min(1240px,calc(100% - 80px))}
+.headerInner{gap:38px;min-height:76px}
+.brand{font-size:25px;font-weight:750;letter-spacing:-.035em;gap:10px}
+.brandMark{width:38px;height:38px;border-radius:10px;padding-bottom:9px}
+.nav{gap:23px}.nav a,.headerLogin{font-weight:500;font-size:14px;letter-spacing:0}
+.nav a.activeNav{font-weight:650}
+.headerActions{gap:18px}.button{font-family:inherit;font-size:15px;font-weight:600;letter-spacing:0;padding:13px 22px;border-radius:8px;min-height:51px}
+.navRegister{font-size:14px;padding:9px 17px;min-height:42px}
+.hero{padding:105px 0 115px;background:radial-gradient(ellipse at 83% 12%,#e5e9ff 0,transparent 49%),linear-gradient(120deg,#f7faff 0%,#f1f4ff 100%)}
+.heroGrid{grid-template-columns:1.04fr 1fr;gap:58px}
+.hero h1{font-size:clamp(44px,4.8vw,70px);line-height:1.10;letter-spacing:-.048em;margin-bottom:23px}
+.heroCopy>p{font-size:17px;line-height:1.72;max-width:530px}
+.university{font-size:12px;font-weight:600;letter-spacing:0;border-radius:7px;background:#eaf0ff;padding:7px 10px}
+.universityDot{box-shadow:none;width:6px;height:6px}
+.staffLink{font-size:13px;font-weight:550;margin-top:20px}
+.previewWelcome h3{font-size:21px;font-weight:700;letter-spacing:-.025em}
+.previewSidebar,.previewTop,.previewRow,.previewMetrics small{font-weight:500}
+.previewMetrics strong{font-weight:650}.floatCard strong{font-weight:650}
+.audienceInner>div{font-weight:600}.audienceInner>span{font-weight:550}
+.section{padding:88px 0}
+.section h2,.cta h2{font-size:clamp(32px,3.55vw,49px);letter-spacing:-.035em;line-height:1.15}
+.eyebrow{font-size:12px;font-weight:650;letter-spacing:.095em}
+.featureCard{min-height:200px;padding:26px;border-radius:13px;box-shadow:0 2px 5px #152b5803}
+.featureCard h3,.step h3{font-size:19px;font-weight:650;letter-spacing:-.016em}
+.featureCard p,.step p{font-size:15px}
+.featureIcon{border-radius:11px;width:48px;height:48px}
+.sectionHeading{margin-bottom:42px}
+.solutionsSection{background:#122446;color:#fff;position:relative;isolation:isolate;overflow:hidden}
+.solutionsSection::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 0 5%,#3454a54d,transparent 50%),radial-gradient(ellipse at 100% 95%,#6558ce36,transparent 44%)}
+.solutionsHeading{max-width:660px;margin-bottom:38px}
+.solutionsHeading .eyebrow{color:#a3b9ff}.solutionsHeading p{font-size:16px;color:#c7d2e8;margin-top:14px}
+.solutionGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+.solutionCard{padding:27px;border-radius:15px;background:#1e355c;border:1px solid #3f5578;display:flex;flex-direction:column;transition:transform .2s,background .2s}
+.solutionCard:hover{transform:translateY(-4px);background:#263e6a}
+.solutionCard h3{font-size:22px;font-weight:650;margin-bottom:8px;letter-spacing:-.02em}
+.solutionCard>p{color:#c7d2e8;font-size:15px}
+.solutionCard ul{list-style:none;padding:0;margin:24px 0 30px;display:grid;gap:13px;font-size:14px;color:#e3ebfc}
+.solutionCard li{display:flex;gap:9px;align-items:baseline}.solutionCard li span{color:#8edcc8;font-weight:700}
+.solutionCard>a{margin-top:auto;font-size:14px;color:#b8c8ff;font-weight:600;display:flex;gap:6px;align-items:center}
+.solutionCard>a:hover{text-decoration:underline}
+.creatorSection{padding:0 0 80px}
+.creator{display:grid;grid-template-columns:200px 1fr;max-width:920px;align-items:center;gap:36px;background:#f7f9ff;border:1px solid #e0e7f4;padding:32px;border-radius:17px}
+.creatorPhoto{display:grid;place-items:center;aspect-ratio:1/1;border-radius:14px;background:linear-gradient(145deg,#dfe7ff,#e4dcfa);color:#3c59b6;position:relative;overflow:hidden;border:1px solid #cdd9f4}
+.creatorPhoto span{font-size:50px;font-weight:650;letter-spacing:-.045em}
+.creatorPhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.creatorCopy h2{font-size:clamp(28px,3.1vw,39px);letter-spacing:-.035em;line-height:1.15}
+.creatorCopy>strong{display:block;color:#3f5699;font-size:14px;font-weight:600;margin-top:8px}
+.creatorCopy p{color:var(--pp-muted);margin-top:14px;max-width:630px}
+.creatorCopy a{display:inline-flex;color:var(--pp-blue);font-weight:600;font-size:14px;gap:7px;margin-top:18px}
+.creatorCopy a:hover{text-decoration:underline}
+.helpSection{border-top:1px solid var(--pp-line);background:#f8faff}
+.helpGrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.helpIntro>p{color:var(--pp-muted);margin-top:16px;max-width:400px}
+.contactCard{margin-top:32px;padding:24px;border:1px solid var(--pp-line);border-radius:14px;background:#fff;max-width:450px}
+.contactCard .featureIcon{width:40px;height:40px;margin-bottom:16px}.contactCard .glyph{width:22px;height:22px}
+.contactCard h3{font-size:19px;margin-bottom:9px;font-weight:650}.contactCard p{font-size:14px;color:var(--pp-muted)}
+.contactCard a{font-size:14px;overflow-wrap:anywhere;display:inline-block;font-weight:600;color:var(--pp-blue);margin-top:15px}
+.contactCard a:hover{text-decoration:underline}
+.faqList{border:1px solid var(--pp-line);border-radius:15px;overflow:hidden;background:white}
+.faqItem:not(:last-child){border-bottom:1px solid var(--pp-line)}
+.faqItem summary{list-style:none;display:flex;justify-content:space-between;gap:15px;align-items:center;padding:20px 22px;cursor:pointer;font-size:16px;line-height:1.4;font-weight:600;color:var(--pp-ink)}
+.faqItem summary::-webkit-details-marker{display:none}
+.faqToggle{width:25px;height:25px;position:relative;flex:none;border-radius:50%;background:#edf1fe}
+.faqToggle::before,.faqToggle::after{content:"";position:absolute;background:var(--pp-blue);height:2px;width:10px;left:7.5px;top:11.5px;transition:transform .2s}
+.faqToggle::after{transform:rotate(90deg)}
+.faqItem[open] .faqToggle::after{transform:rotate(0)}
+.faqItem[open] summary{color:var(--pp-blue)}.faqItem p{padding:0 22px 20px;font-size:15px;color:var(--pp-muted);line-height:1.7}
+.ctaSection{padding-top:64px;padding-bottom:76px}.footerTop nav,.footerStaff{font-weight:500}
+@media(max-width:1180px){.container{width:calc(100% - 56px)}.nav{gap:16px}.headerInner{gap:24px}.heroGrid{gap:36px}.hero h1{font-size:clamp(43px,5.4vw,64px)}}
+@media(max-width:1020px){.container{width:min(100% - 40px,900px)}.headerInner{min-height:70px;justify-content:space-between}.menuButton{display:block}.menu{display:none;position:absolute;flex-direction:column;align-items:stretch;top:70px;inset-inline:0;padding:18px 26px 24px;background:white;border-bottom:1px solid var(--pp-line);box-shadow:0 15px 25px #1b30600e}.menuOpen{display:flex}.nav{margin:0;align-items:stretch;flex-direction:column;gap:0}.nav a,.headerLogin{padding:10px 5px;font-size:16px}.headerActions{justify-content:flex-start;gap:20px}}
+@media(max-width:850px){.container{width:min(100% - 36px,680px)}.hero{padding:58px 0 75px}.heroGrid{grid-template-columns:1fr;gap:54px}.hero h1{font-size:clamp(44px,8.3vw,67px)}.section{padding:66px 0}.solutionGrid{grid-template-columns:1fr}.solutionCard{padding:25px}.solutionCard ul{margin:20px 0 24px}.helpGrid{grid-template-columns:1fr;gap:27px}.helpIntro>p{max-width:100%}.contactCard{max-width:100%}.creatorSection{padding-bottom:60px}.creator{grid-template-columns:150px 1fr;gap:24px;padding:25px}.ctaSection{padding-top:50px;padding-bottom:56px}}
+@media(max-width:480px){.container{width:calc(100% - 32px)}.hero h1{font-size:clamp(37px,9.7vw,48px)}.heroCopy>p{font-size:15px}.university{font-size:10px}.heroActions .button{min-height:49px}.section{padding:55px 0}.featureCard{min-height:auto;padding:22px}.creator{grid-template-columns:1fr;gap:22px;padding:23px}.creatorPhoto{width:120px}.creatorPhoto span{font-size:37px}.faqItem summary{font-size:15px;padding:16px}.faqItem p{padding:0 16px 16px}.helpGrid{gap:24px}.ctaSection{padding-top:42px}.brand{font-size:23px}}
