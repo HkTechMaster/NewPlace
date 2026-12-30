@@ -290,3 +290,125 @@
 @media(max-width:1020px){.container{width:min(100% - 40px,900px)}.headerInner{min-height:70px;justify-content:space-between}.menuButton{display:block}.menu{display:none;position:absolute;flex-direction:column;align-items:stretch;top:70px;inset-inline:0;padding:18px 26px 24px;background:white;border-bottom:1px solid var(--pp-line);box-shadow:0 15px 25px #1b30600e}.menuOpen{display:flex}.nav{margin:0;align-items:stretch;flex-direction:column;gap:0}.nav a,.headerLogin{padding:10px 5px;font-size:16px}.headerActions{justify-content:flex-start;gap:20px}}
 @media(max-width:850px){.container{width:min(100% - 36px,680px)}.hero{padding:58px 0 75px}.heroGrid{grid-template-columns:1fr;gap:54px}.hero h1{font-size:clamp(44px,8.3vw,67px)}.section{padding:66px 0}.solutionGrid{grid-template-columns:1fr}.solutionCard{padding:25px}.solutionCard ul{margin:20px 0 24px}.helpGrid{grid-template-columns:1fr;gap:27px}.helpIntro>p{max-width:100%}.contactCard{max-width:100%}.creatorSection{padding-bottom:60px}.creator{grid-template-columns:150px 1fr;gap:24px;padding:25px}.ctaSection{padding-top:50px;padding-bottom:56px}}
 @media(max-width:480px){.container{width:calc(100% - 32px)}.hero h1{font-size:clamp(37px,9.7vw,48px)}.heroCopy>p{font-size:15px}.university{font-size:10px}.heroActions .button{min-height:49px}.section{padding:55px 0}.featureCard{min-height:auto;padding:22px}.creator{grid-template-columns:1fr;gap:22px;padding:23px}.creatorPhoto{width:120px}.creatorPhoto span{font-size:37px}.faqItem summary{font-size:15px;padding:16px}.faqItem p{padding:0 16px 16px}.helpGrid{gap:24px}.ctaSection{padding-top:42px}.brand{font-size:23px}}
+
+/* V4: light, multicoloured product navigation with deeper pastel edges */
+.header{
+  background:
+    radial-gradient(ellipse at 0% 0%,#8da8f55c 0%,transparent 34%),
+    radial-gradient(ellipse at 100% 100%,#b395ed66 0%,transparent 35%),
+    linear-gradient(105deg,#ccdcff 0%,#e4ecff 18%,#f0e5ff 35%,#e0f3ff 55%,#dff5ef 72%,#f1e8ff 88%,#d5c7f8 100%);
+  border-bottom:1px solid #bdccee;box-shadow:0 5px 24px #4b62a515;
+  backdrop-filter:none;
+}
+.headerInner{gap:22px;min-height:78px}
+.header .brand,.footer .brand{color:#192c50}
+.header .brandAccent,.footer .brandAccent{color:#4a59cc}
+.header .brandMark,.footer .brandMark{background:linear-gradient(145deg,#4b72e7,#7755d6);box-shadow:0 5px 14px #4f63c62b}
+.header .nav{gap:4px;align-items:center}
+.header .nav a{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:9px 11px;border:1px solid transparent;border-radius:8px;
+  color:#34486d;font-weight:500;line-height:1.35;letter-spacing:0;
+  transition:background .18s,border-color .18s,color .18s,box-shadow .18s;
+}
+.header .nav a:hover{color:#2846b6;background:#ffffff83;border-color:#8fa5dd8c}
+.header .nav a.activeNav,.header .nav a[aria-current="location"]{
+  color:#253eae;background:linear-gradient(135deg,#ffffffde,#dce5ffcc);border-color:#6a82d8;
+  box-shadow:0 2px 8px #5369bf18,inset 0 0 0 1px #ffffffa6;
+  font-weight:700;
+}
+.header .headerLogin{color:#2e459b;font-weight:600;border:1px solid #849bd787;border-radius:8px;padding:9px 14px;line-height:1.35;background:#ffffff63}
+.header .headerLogin:hover{color:#2541b2;background:#ffffffc9;border-color:#7087db}
+.header .navRegister{min-height:40px;padding:9px 15px;background:linear-gradient(110deg,#365ad5,#624cd2);border:1px solid #5062d2;box-shadow:0 4px 13px #485fc939}
+.header .navRegister:hover{background:linear-gradient(110deg,#2e4fc2,#5546c5);transform:none}
+.headerActions{gap:10px}
+.header .menuButton{background:#ffffff9c;border-color:#9aabdd;color:#263d79}
+.header .menuButton span{background:#263d79}
+.hero{
+  background:radial-gradient(ellipse at 87% 20%,#e0e5ff 0,transparent 42%),linear-gradient(120deg,#f7faff 0%,#edf2ff 100%);
+  padding:94px 0 108px;
+}
+.hero h1{font-size:clamp(50px,5.25vw,75px);line-height:1.035;letter-spacing:-.05em;font-weight:750;margin-bottom:27px}
+.hero h1 > span.heroLine,.hero h1 > span.heroLastLine{
+  background:none;background-clip:border-box;color:var(--pp-ink);display:block;
+}
+.hero h1 > span.heroLine em{
+  font-style:normal;background:linear-gradient(100deg,#3157d9 6%,#624bd8 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero h1 > span.heroLastLine{font-size:.82em;font-weight:650;line-height:1.18;letter-spacing:-.044em;margin-top:8px}
+.heroCopy>p{max-width:540px;line-height:1.72}
+.heroActions .primary{min-width:185px}
+/* The same light spectrum, with slightly deeper colour at the footer edges. */
+.footer{
+  background:
+    radial-gradient(ellipse at 0% 100%,#92acf45c 0%,transparent 43%),
+    radial-gradient(ellipse at 100% 0%,#b5a0ed66 0%,transparent 42%),
+    linear-gradient(115deg,#d0dfff 0%,#ebeeff 25%,#f2e8ff 42%,#e0f4ff 62%,#e2f5ed 77%,#e2d6fa 100%);
+  color:#24395f;border-top:1px solid #c0cdef;
+}
+.footerTop{grid-template-columns:1.35fr .58fr .65fr;gap:65px;padding:49px 0 40px}
+.footerTop>div:first-child{max-width:410px}
+.footerTop p{color:#4b5d7a;font-size:14px;line-height:1.65;margin-top:17px}
+.footerTop nav,.footerStaff{font-size:14px;color:#34486d;font-weight:500;gap:10px}
+.footer .footerTitle{
+  color:#1d3155;font-size:14px;font-weight:700;letter-spacing:0;
+  margin-bottom:3px;line-height:1.35;
+}
+.footerTop nav a:hover,.footerStaff a:hover,.footerBottom a:hover{color:#304ebf;text-decoration:underline;text-decoration-color:#637cd7;text-underline-offset:4px}
+.footerBottom{border-color:#8da3d05e;color:#4a5d80;font-size:12px;padding:19px 0}
+@media(max-width:1180px){.headerInner{gap:16px}.header .nav{gap:2px}.header .nav a{padding:9px 8px}.headerActions{gap:8px}.hero h1{font-size:clamp(49px,5.7vw,68px)}}
+@media(max-width:1020px){
+  .headerInner{justify-content:space-between;min-height:70px}
+  .header .menu{background:linear-gradient(125deg,#e4ecff,#f1e8ff 49%,#e0f4f4);border-color:#b6c8ee;box-shadow:0 14px 30px #526cb626;padding:18px 24px 22px}
+  .header .nav{align-items:stretch;gap:6px}
+  .header .nav a{font-size:15px;justify-content:flex-start;padding:11px 13px}
+  .headerActions{gap:10px;padding-top:4px}
+  .footerTop{grid-template-columns:1.2fr .7fr .75fr;gap:34px}
+}
+@media(max-width:850px){
+  .hero{padding:60px 0 75px}.hero h1{font-size:clamp(46px,8.2vw,68px)}
+  .footerTop{grid-template-columns:1fr 1fr;gap:24px;padding:36px 0}
+  .footerTop>div:first-child{grid-column:1/-1}
+}
+@media(max-width:480px){
+  .hero h1{font-size:clamp(39px,10.1vw,49px);line-height:1.08;margin-bottom:21px}
+  .hero h1 > span.heroLastLine{font-weight:650;margin-top:6px}
+  .header .menu{padding-inline:16px}
+  .footerTop{gap:21px}.footerTop nav,.footerStaff{font-size:13px}.footerTop p{font-size:13px}.footerBottom{font-size:11px}
+}
+
+/* PlacePro identity: a P monogram with a verification check. */
+.brandMark{
+  display:inline-block;position:relative;flex:none;
+  font-size:38px;width:1em;height:1em;line-height:1;
+  border-radius:29%;padding:0;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse at 10% 0%,#7297ff 0%,transparent 54%),
+    linear-gradient(145deg,#365cd5 5%,#5145be 100%);
+  box-shadow:0 3px 8px #344bbd2b,inset 0 0 0 1px #ffffff33;
+}
+.brandMark i{position:absolute;display:block;opacity:1;transform:none;box-sizing:border-box}
+.brandMark i:nth-child(1){
+  left:24%;top:21%;width:10%;height:59%;
+  background:#fff;border:0;border-radius:0.05em;
+}
+.brandMark i:nth-child(2){
+  left:24%;top:21%;width:47%;height:38%;
+  border:0.1em solid #fff;border-radius:0.05em 0.22em 0.22em 0.05em;
+  background:transparent;
+}
+.brandMark i:nth-child(3){
+  left:57%;top:60%;width:25%;height:15%;
+  background:transparent;border:solid #b5ffe0;border-width:0 0 0.082em 0.082em;
+  transform:rotate(-45deg);border-radius:0.018em;
+}
+
+.header .brandMark,.footer .brandMark{
+  background:radial-gradient(ellipse at 10% 0%,#7297ff 0%,transparent 54%),
+    linear-gradient(145deg,#365cd5 5%,#5145be 100%);
+  box-shadow:0 3px 8px #344bbd2b,inset 0 0 0 1px #ffffff33;
+}
+.aboutCenter .brandMark{font-size:50px;width:1em;height:1em;padding:0}
+.brand{font-weight:740;letter-spacing:-.045em}
+.header .brandAccent,.footer .brandAccent{color:#453fc2;font-weight:750}
+@media(max-width:480px){.brandMark{font-size:36px}}

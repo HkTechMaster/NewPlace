@@ -47,3 +47,32 @@
 @media(max-width:900px){.main,.registration .main,.main:has([data-placepro-registration]){width:min(700px,calc(100% - 36px));grid-template-columns:1fr;margin:25px auto}.aside,.registration .aside,.main:has([data-placepro-registration]) .aside{padding:29px 27px}.asideContent,.registration .asideContent,.main:has([data-placepro-registration]) .asideContent{margin:0;max-width:none}.aside h2{font-size:30px;margin-bottom:10px}.aside p{font-size:15px}.journey,.asideFoot{display:none}.content{padding:26px 15px 20px}.registration .content,.main:has([data-placepro-registration]) .content{padding:17px 12px}.footer{width:calc(100% - 36px)}}
 @media(max-width:480px){.header{padding:14px 16px;gap:10px}.brand{font-size:22px;gap:7px}.mark{width:34px;height:34px;padding-bottom:7px}.headerLinks{gap:10px;font-size:12px}.headerLinks a:last-child{display:none}.main,.registration .main,.main:has([data-placepro-registration]){width:calc(100% - 24px);margin:14px auto;border-radius:14px}.aside,.registration .aside,.main:has([data-placepro-registration]) .aside{padding:24px 20px}.aside h2{font-size:26px}.aside p{font-size:14px}.content{padding:22px 12px}.registration .content,.main:has([data-placepro-registration]) .content{padding:14px 9px}}
 @media(prefers-reduced-motion:reduce){.auth *, .auth *::before,.auth *::after{animation:none!important;transition:none!important}}
+
+/* PlacePro identity: a P monogram with a verification check. */
+.mark{
+  display:inline-block;position:relative;flex:none;
+  font-size:38px;width:1em;height:1em;line-height:1;
+  border-radius:29%;padding:0;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse at 10% 0%,#7297ff 0%,transparent 54%),
+    linear-gradient(145deg,#365cd5 5%,#5145be 100%);
+  box-shadow:0 3px 8px #344bbd2b,inset 0 0 0 1px #ffffff33;
+}
+.mark i{position:absolute;display:block;opacity:1;transform:none;box-sizing:border-box}
+.mark i:nth-child(1){
+  left:24%;top:21%;width:10%;height:59%;
+  background:#fff;border:0;border-radius:0.05em;
+}
+.mark i:nth-child(2){
+  left:24%;top:21%;width:47%;height:38%;
+  border:0.1em solid #fff;border-radius:0.05em 0.22em 0.22em 0.05em;
+  background:transparent;
+}
+.mark i:nth-child(3){
+  left:57%;top:60%;width:25%;height:15%;
+  background:transparent;border:solid #b5ffe0;border-width:0 0 0.082em 0.082em;
+  transform:rotate(-45deg);border-radius:0.018em;
+}
+
+.brand{color:#192c50;font-weight:740;letter-spacing:-.045em}
+.brand strong{color:#453fc2;font-weight:750}
+@media(max-width:480px){.mark{font-size:34px}}
